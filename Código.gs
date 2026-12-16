@@ -1,8 +1,6 @@
 /**
- * PROJETO V.I.D.E. — protótipo de testes, com dados fictícios.
- * Use SOMENTE em uma PLANILHA NOVA, vazia e privada, para avaliação.
- * NÃO publique como aplicativo web nem utilize com dados reais de estudantes
- * antes de validar autenticação, autorizações, LGPD e requisitos da escola.
+ * PROJETO V.I.D.E. —Ruy de mello junqueira.
+  * antes de validar autenticação, autorizações, LGPD e requisitos da escola.
  */
 
 // As migrações de estrutura mantêm os identificadores e os dados compatíveis.
@@ -31,7 +29,7 @@ const VIDE_EDITAVEIS = {
 };
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('V.I.D.E. — Projeto Integrado')
+  SpreadsheetApp.getUi().createMenu('V.I.D.E. — Ruy de Mello Junqueira')
     .addItem('Abrir sistema', 'AbrirSistema')
     .addItem('Atualizar estrutura das abas', 'PrepararAmbienteDeTestes')
     .addToUi();

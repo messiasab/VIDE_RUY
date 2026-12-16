@@ -153,17 +153,17 @@
 
 </head>
 <body><header class="topbar"><div><strong>V.I.D.E.</strong><span class="subbrand">Visibilidade de Dados Estudantis</span></div>
-<span class="tag">PROTÓTIPO ACADÊMICO</span></header>
+<span class="tag">Ruy de Mello Junqueira</span></header>
 <main class="wrapper"><div id="aviso" class="aviso" role="alert" aria-live="polite" hidden></div>
 <section id="view-busca" class="view">
   <h1>Busca de estudantes</h1>
   <p class="muted">Localize um estudante para acessar seu portfólio ou cadastrar um novo estudante fictício.</p>
   <div class="panel">
     <form id="formBusca" class="grid">
-      <div class="col6"><label for="termo">Nome do aluno, RA ou aluno tutor</label><input id="termo" placeholder="Nome ou identificação"></div>
+      <div class="col6"><label for="termo">Nome do aluno, RA ou tutor</label><input id="termo" placeholder="Nome ou identificação"></div>
       <div class="col3"><label for="serieFiltro">Ano / série</label><input id="serieFiltro" placeholder="Ex.: 1º Ano"></div>
       <div class="col3"><label for="periodoFiltro">Período</label><select id="periodoFiltro"><option value="">Todos</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></div>
-      <div class="col12 actions"><button type="reset" class="secondary">Limpar filtros</button><button class="primary" type="submit">Buscar</button><button class="success" type="button" onclick="novoAluno()">+ Cadastrar aluno fictício</button><button class="secondary" type="button" onclick="abrirImportacaoV2()">Importar planilha (Excel / CSV)</button></div>
+      <div class="col12 actions"><button type="reset" class="secondary">Limpar filtros</button><button class="primary" type="submit">Buscar</button><button class="success" type="button" onclick="novoAluno()">+ Cadastrar aluno</button><button class="secondary" type="button" onclick="abrirImportacaoV2()">Importar planilha (Excel / CSV)</button></div>
     </form>
   </div>
   <div class="panel" id="painelImportacaoPlanilha" hidden>
@@ -236,7 +236,7 @@
     <div id="resultadoImportacaoCSV" class="aviso" style="margin-top:14px" role="status" aria-live="polite" hidden></div>
     <div class="actions"><button id="botaoConfirmarCSV" type="button" class="primary" onclick="confirmarCSV()" hidden>Confirmar importação</button></div>
   </div>
-  <div class="panel"><h2>Resultados <span class="pill" id="contagem">0 encontrados</span></h2><div class="table-scroll"><table><thead><tr><th>RA / Aluno tutor</th><th>Nome</th><th>Série</th><th>Turma</th><th>Período</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="resultadoAlunos"></tbody></table></div><div class="paginacao-alunos" id="paginacaoAlunos" hidden><span id="intervaloAlunos"></span><div class="paginacao-botoes"><button type="button" class="secondary" id="paginaAnterior" onclick="mudarPaginaAlunos(-1)">Anterior</button><span id="indicadorPagina"></span><button type="button" class="secondary" id="proximaPagina" onclick="mudarPaginaAlunos(1)">Próxima</button></div></div></div>
+  <div class="panel"><h2>Resultados <span class="pill" id="contagem">0 encontrados</span></h2><div class="table-scroll"><table><thead><tr><th>RA / Tutor</th><th>Nome</th><th>Série</th><th>Turma</th><th>Período</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="resultadoAlunos"></tbody></table></div><div class="paginacao-alunos" id="paginacaoAlunos" hidden><span id="intervaloAlunos"></span><div class="paginacao-botoes"><button type="button" class="secondary" id="paginaAnterior" onclick="mudarPaginaAlunos(-1)">Anterior</button><span id="indicadorPagina"></span><button type="button" class="secondary" id="proximaPagina" onclick="mudarPaginaAlunos(1)">Próxima</button></div></div></div>
 </section>
 
 <section id="view-port" class="view" hidden>
@@ -272,7 +272,7 @@
     <form id="formAluno" class="grid">
       <input type="hidden" name="_id" id="alunoRegistroId">
       <div class="col8"><label for="alunoNome">Nome *</label><input id="alunoNome" name="nome" required maxlength="150"></div>
-      <div class="col4"><label for="alunoTutor">Aluno tutor</label><input id="alunoTutor" name="aluno_tutor" maxlength="150"></div>
+      <div class="col4"><label for="alunoTutor">Tutor</label><input id="alunoTutor" name="aluno_tutor" maxlength="150"></div>
       <div class="col4"><label>RA</label><input name="ra" maxlength="35"></div><div class="col4"><label>Série</label><input name="serie" maxlength="65"></div><div class="col4"><label>Turma</label><input name="turma" maxlength="35"></div>
       <div class="col4"><label>Período</label><select name="periodo"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></div>
       <div class="col4"><label>Situação</label><select name="situacao"><option>Matriculado</option><option>Transferido</option><option>Inativo</option><option>Desistente</option><option>Outros</option></select></div>
@@ -698,7 +698,7 @@ function mudarPaginaAlunos(d){const p=paginaBusca+d;if(p>=1&&p<=totalPaginasBusc
 
 async function abrirAluno(id){const seq=++alunoSeq;const a=await executar(()=>pedir('obterAluno',id));if(!a||seq!==alunoSeq||app.tela!=='busca')return;app.aluno=a;app.modulo='Contatos';ir('port');}
 function renderizarPortfolio(){if(!app.aluno)return;const a=app.aluno;if(app.anexo&&app.anexo.aluno_id!==a._id)fecharAnexos();
-document.getElementById('resumoAluno').innerHTML=`<h1>${e(a.nome)}</h1><small>RA: ${e(a.ra)} | Aluno tutor: ${e(a.aluno_tutor)} | Série: ${e(a.serie)} | Turma: ${e(a.turma)} | Período: ${e(a.periodo)} | Situação: ${e(a.situacao)}</small>`;
+document.getElementById('resumoAluno').innerHTML=`<h1>${e(a.nome)}</h1><small>RA: ${e(a.ra)} | Tutor: ${e(a.aluno_tutor)} | Série: ${e(a.serie)} | Turma: ${e(a.turma)} | Período: ${e(a.periodo)} | Situação: ${e(a.situacao)}</small>`;
 trocarAba(app.modulo);}
 function infoReg(m,r){if(m==='Contatos')return `<p><b>Parentesco:</b> ${e(r.parentesco)} | <b>Telefone:</b> ${e(r.telefone)} | <b>WhatsApp:</b> ${e(r.whatsapp)} | <b>E-mail:</b> ${e(r.email)} | <b>Prioridade:</b> ${e(r.prioridade)}</p><p>${e(r.observacao)}</p>`;
 if(m==='Atestados')return `<p><b>Período:</b> ${fd(r.data_inicio)} a ${fd(r.data_fim)} | <b>Dias:</b> ${e(r.numero_dias)} | <b>CID:</b> ${e(r.cid)} | <b>Afastamento:</b> ${e(r.abrangencia||'Não informado')}</p><p><b>Motivo:</b> ${e(r.conteudo)} | <b>Observações:</b> ${e(r.observacao)}</p>`;
@@ -789,11 +789,11 @@ function imprimirHTML(titulo,conteudo){const w=window.open('','_blank');if(!w){a
 w.document.open();w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${e(titulo)}</title><style>body{font:15px Arial,sans-serif;margin:35px;color:#222}h1{font-size:23px}h2{font-size:18px}.mark{color:#a22;border:2px solid #a22;padding:12px;font-weight:bold;margin-bottom:25px}p{line-height:1.6;white-space:pre-wrap}hr{border:0;border-top:1px solid #ddd;margin:20px 0}@media print{.mark{color:#a22}}</style></head><body><div class="mark">PROTÓTIPO ACADÊMICO — DADOS FICTÍCIOS — SEM VALIDADE OFICIAL</div><h1>${e(titulo)}</h1>${conteudo}<hr><p>Documento demonstrativo gerado pelo V.I.D.E.</p></body></html>`);w.document.close();w.focus();return w;}
 async function imprimirOcorrencia(id){const w=window.open('','_blank');if(!w){aviso('Permita pop-ups para imprimir.',true);return;}
 w.document.write('<p>Preparando ocorrência...</p>');const r=await executar(()=>pedir('obterRegistro','Ocorrencias',id));if(!r||!app.aluno||r.aluno_id!==app.aluno._id){w.close();return;}
-const a=app.aluno;const corpo=`<p><b>Estudante:</b> ${e(a.nome)} | <b>RA:</b> ${e(a.ra)} | <b>Aluno tutor:</b> ${e(a.aluno_tutor)}</p><p><b>Data:</b> ${fd(r.data)}</p><p><b>E-mail:</b> ${e(r.email_registro)}</p><h2>Ocorrência</h2><p>${e(r.ocorrencia)}</p><h2>Descrição</h2><p>${e(r.descricao_ocorrencia||'Não informada')}</p><h2>Providências tomadas</h2><p>${e(r.providencias)}</p>`;
+const a=app.aluno;const corpo=`<p><b>Estudante:</b> ${e(a.nome)} | <b>RA:</b> ${e(a.ra)} | <b>Tutor:</b> ${e(a.aluno_tutor)}</p><p><b>Data:</b> ${fd(r.data)}</p><p><b>E-mail:</b> ${e(r.email_registro)}</p><h2>Ocorrência</h2><p>${e(r.ocorrencia)}</p><h2>Descrição</h2><p>${e(r.descricao_ocorrencia||'Não informada')}</p><h2>Providências tomadas</h2><p>${e(r.providencias)}</p>`;
 // Reutiliza a janela já aberta: não sofre bloqueio de pop-ups após chamada assíncrona.
 w.document.open();w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Ocorrência</title><style>body{font:15px Arial;margin:36px}p{line-height:1.6;white-space:pre-wrap}.mark{border:2px solid #a22;color:#a22;padding:12px;font-weight:bold}</style></head><body><p class="mark">PROTÓTIPO ACADÊMICO — DADOS FICTÍCIOS — SEM VALIDADE OFICIAL</p><h1>Registro de ocorrência</h1>${corpo}</body></html>`);w.document.close();w.focus();w.print();}
 function emitirDeclaracao(tipo){if(!app.aluno)return;const a=app.aluno;
-let corpo=`<p><b>Aluno:</b> ${e(a.nome)}</p><p><b>RA:</b> ${e(a.ra)}</p><p><b>Aluno tutor:</b> ${e(a.aluno_tutor)}</p><p><b>Série/Turma:</b> ${e(a.serie)} / ${e(a.turma)}</p><p><b>Situação cadastrada:</b> ${e(a.situacao)}</p>`;
+let corpo=`<p><b>Aluno:</b> ${e(a.nome)}</p><p><b>RA:</b> ${e(a.ra)}</p><p><b>Tutor:</b> ${e(a.aluno_tutor)}</p><p><b>Série/Turma:</b> ${e(a.serie)} / ${e(a.turma)}</p><p><b>Situação cadastrada:</b> ${e(a.situacao)}</p>`;
 if(tipo==='frequencia')corpo+='<p><b>Frequência:</b> não disponível neste protótipo. Deve ser comprovada pela escola com base nos registros oficiais.</p>';
 else corpo+='<p>Modelo de declaração de matrícula para revisão e preenchimento pela instituição. Não comprova matrícula real.</p>';
 const w=imprimirHTML(tipo==='frequencia'?'Modelo de Declaração de Frequência':'Modelo de Declaração de Matrícula',corpo);
@@ -821,7 +821,7 @@ async function imprimirRelatorioIndividual(ev){
   function secao(titulo,registros,descrever){return `<h2>${e(titulo)} (${registros.length})</h2>`+
     (registros.length?registros.map(r=>`<div class="registro">${descrever(r)}</div>`).join(''):'<p>Nenhum registro encontrado no período.</p>');}
   const a=dados.aluno;
-  let corpo=`${item('Estudante',a.nome)}${item('RA',a.ra)}${item('Aluno tutor',a.aluno_tutor)}`+
+  let corpo=`${item('Estudante',a.nome)}${item('RA',a.ra)}${item('Tutor',a.aluno_tutor)}`+
     `${item('Série / turma',`${a.serie||''} / ${a.turma||''}`)}${item('Situação',a.situacao)}`+
     `${item('Período consultado', (ini?fd(ini):'Sem limite inicial')+' a '+(fim?fd(fim):'Sem limite final'))}`;
   corpo+=secao('Contatos',dados.contatos,r=>item('Nome',r.nome)+item('Vínculo',r.parentesco)+item('Telefone',r.telefone));
