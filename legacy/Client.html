@@ -46,15 +46,32 @@ function ir(pagina) {
 }
 function dadosForm(nome) {
   const form = document.getElementById(nome);
-  return Object.fromEntries(Array.from(new FormData(form).entries()));
+  const dados = Object.fromEntries(Array.from(new FormData(form).entries()));
+  if (nome === 'formOcorrencia') {
+    dados.ocorrencia = Array.from(form.querySelectorAll('input[name="ocorrencia"]:checked'))
+      .map(input => input.value).join('; ');
+  }
+  return dados;
 }
 function preencherForm(nome, registro) {
   const form = document.getElementById(nome);
   form.reset();
   Object.entries(registro || {}).forEach(([chave,valor])=>{
+    if (nome === 'formOcorrencia' && ['ocorrencia','email_registro'].includes(chave)) return;
     const input = form.elements.namedItem(chave);
     if (input && 'value' in input) input.value = String(valor || '');
   });
+  if (nome === 'formOcorrencia') {
+    const valores = String(registro?.ocorrencia || '').split(';').map(v=>v.trim()).filter(Boolean);
+    const caixas = Array.from(form.querySelectorAll('input[name="ocorrencia"]'));
+    const permitidos = new Set(caixas.map(input=>input.value));
+    caixas.forEach(input=>{input.checked=valores.includes(input.value);});
+    const naoReconhecidos = valores.filter(v=>!permitidos.has(v));
+    if (naoReconhecidos.length) {
+      const descricao = form.elements.namedItem('descricao_ocorrencia');
+      descricao.value = [descricao.value,naoReconhecidos.join('; ')].filter(Boolean).join('\n');
+    }
+  }
 }
 
 async function buscar() {
@@ -108,10 +125,10 @@ async function trocarAba(modulo) {
   if (!registros) {lista.innerHTML='';return;}
   if (!registros.length) {lista.innerHTML = '<div class="empty">Nenhum registro cadastrado para este aluno.</div>';return;}
   lista.innerHTML = registros.map(r=>{
-    const titulo = modulo==='Ocorrencias' ? r.relato : modulo==='Atestados' ? r.tipo : r.tipo;
+    const titulo = modulo==='Ocorrencias' ? r.ocorrencia : modulo==='Atestados' ? r.tipo : r.tipo;
     const data = modulo==='Atestados' ? formatarData(r.data_inicio)+' a '+formatarData(r.data_fim) : formatarData(r.data);
     const detalhes = modulo==='Ocorrencias'
-      ? `<p><b>Relato:</b> ${e(r.relato)}</p><p><b>Estratégia:</b> ${e(r.estrategia)}</p><p><b>Encaminhamento:</b> ${e(r.encaminhamento)}</p>`
+      ? `<p><b>Ocorrência:</b> ${e(r.ocorrencia)}</p><p><b>Descrição:</b> ${e(r.descricao_ocorrencia||'Não informada')}</p><p><b>E-mail do registro:</b> ${e(r.email_registro)}</p><p><b>Providências:</b> ${e(r.providencias)}</p>`
       : modulo==='Atestados'
       ? `<p><b>Observações:</b> ${e(r.observacao)}</p>`
       : `<p><b>Descrição:</b> ${e(r.descricao)}</p><p><b>Encaminhamento:</b> ${e(r.encaminhamento)}</p>`;
@@ -120,12 +137,17 @@ async function trocarAba(modulo) {
       <button class="danger" data-acao="excluir-registro" data-id="${e(r._id)}">Excluir</button></div></article>`;
   }).join('');
 }
-function novoRegistro() {
+async function novoRegistro() {
   if (!app.aluno) return aviso('Selecione um aluno.',true);
   const modulo = app.modulo;
   const form = FORMULARIOS[modulo];
   preencherForm(form, {_id:'',aluno_id:app.aluno._id});
   if (modulo==='Ocorrencias'||modulo==='Atendimentos') document.getElementById(form).elements.namedItem('data').value = hojeLocal();
+  if (modulo==='Ocorrencias') {
+    const email = await processar(()=>pedir('obterEmailUsuario'));
+    if (!email) return;
+    document.getElementById('emailRegistroOcorrencia').value = email;
+  }
   if (modulo==='Atestados') {
     document.getElementById(form).elements.namedItem('data_inicio').value = hojeLocal();
     document.getElementById(form).elements.namedItem('data_fim').value = hojeLocal();
@@ -140,7 +162,8 @@ async function editarRegistro(id) {
   const item = await processar(()=>pedir('obterRegistro',modulo,id));
   if (!item) return;
   if (!app.aluno || app.aluno._id!==item.aluno_id) {aviso('Registro não pertence ao aluno selecionado.',true);return;}
-  novoRegistro();
+  await novoRegistro();
+  if (!app.aluno || app.aluno._id!==item.aluno_id || app.modulo!==modulo) return;
   preencherForm(FORMULARIOS[modulo],item);
   const rotulo = modulo==='Ocorrencias'?'Ocorrencia':modulo==='Atestados'?'Atestado':'Atendimento';
   document.getElementById('titulo'+rotulo).textContent = 'Editar '+SINGULAR[modulo];
@@ -152,10 +175,15 @@ async function excluirRegistroDaTela(id) {
 }
 async function salvarModulo(ev,modulo) {
   ev.preventDefault();
+  const dados = dadosForm(FORMULARIOS[modulo]);
+  if (modulo === 'Ocorrencias' && !dados.ocorrencia) {
+    aviso('Selecione pelo menos uma ocorrência.',true);
+    return;
+  }
   const btn = ev.currentTarget.querySelector('[type=submit]');
   btn.disabled=true;
   try {
-    const result = await processar(()=>pedir('salvarRegistro',modulo,dadosForm(FORMULARIOS[modulo])));
+    const result = await processar(()=>pedir('salvarRegistro',modulo,dados));
     if (!result || !result.sucesso) return;
     aviso('Registro '+result.acao+' com sucesso.');
     if (modulo==='Alunos') {
@@ -189,6 +217,12 @@ document.addEventListener('click',ev=>{
 document.getElementById('formBusca').addEventListener('submit',ev=>{ev.preventDefault();buscar();});
 document.getElementById('formBusca').addEventListener('reset',()=>setTimeout(buscar,0));
 Object.entries(FORMULARIOS).forEach(([modulo,id])=>document.getElementById(id).addEventListener('submit',ev=>salvarModulo(ev,modulo)));
+document.querySelector('#formOcorrencia button[type="reset"]').addEventListener('click',()=>setTimeout(async()=>{
+  const form=document.getElementById('formOcorrencia');
+  form.elements.namedItem('data').value=hojeLocal();
+  const email=await processar(()=>pedir('obterEmailUsuario'));
+  if(email)document.getElementById('emailRegistroOcorrencia').value=email;
+},0));
 // Primeira tela: não cria nem altera dados automaticamente.
 buscar();
 </script>

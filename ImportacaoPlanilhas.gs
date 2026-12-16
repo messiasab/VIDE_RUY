@@ -25,7 +25,7 @@ const VIDE2_COLUNAS = {
   Contatos:{telefone_whatsapp:'whatsapp',mail:'email',telefone_celular:'telefone'},
   Atestados:{data:'data_inicio'},
   Atendimentos:{bme_responsavel:'nome_responsavel',bme_responsav:'nome_responsavel',acao:'acao_realizada'},
-  Ocorrencias:{},
+  Ocorrencias:{relato:'ocorrencia',estrategia:'descricao_ocorrencia',encaminhamento:'providencias'},
   Evidencias:{},
   EducacaoEspecial:{}
 };
@@ -167,15 +167,14 @@ function vide2PreparaTabela_(guia) {
     let campo=(VIDE2_COLUNAS[guia.modulo]||{})[c]||c;
     // Nunca reusar o UUID da fonte para identificar os novos registros.
     if(c==='id'||c==='_id')campo='_id';
-    if(!schema.includes(campo)&&!['_id','eol','aluno_id'].includes(campo))return;
+    if(!schema.includes(campo)&&!['_id','aluno_id'].includes(campo))return;
     if(map[campo]!=null)throw new Error('Guia '+guia.nome+': colunas duplicadas para '+campo+'.');
     map[campo]=i;
   });
-  const required=guia.modulo==='Alunos'?['nome','eol']:['aluno_id'];
-  if(guia.modulo==='Alunos'&&(!('nome'in map)||!('eol'in map)))
-    throw new Error('Guia Alunos: faltam as colunas Nome e EOL.');
-  if(guia.modulo!=='Alunos'&&map.aluno_id==null&&map.eol==null)
-    throw new Error('Guia '+guia.nome+': informe aluno_id ou EOL para vincular os registros.');
+  if(guia.modulo==='Alunos'&& !('nome'in map))
+    throw new Error('Guia Alunos: falta a coluna Nome.');
+  if(guia.modulo!=='Alunos'&&map.aluno_id==null)
+    throw new Error('Guia '+guia.nome+': informe aluno_id para vincular os registros.');
   return guia.linhas.slice(1).filter(row=>row.some(v=>String(v||'').trim()))
     .map((row,i)=>{
       const contexto=guia.nome+' (linha '+(i+2)+')';
@@ -194,12 +193,12 @@ function vide2PreparaTabela_(guia) {
         d.situacao=situacoes[vide2Norm_(d.situacao)]||d.situacao;
       }
       // Código associado ao estudante será resolvido depois da leitura de todas as guias.
-      const dados={_fonteId:d._id||'',_origemEol:d.eol||'',_refAluno:d.aluno_id||'',_contexto:contexto};
+      const dados={_fonteId:d._id||'',_refAluno:d.aluno_id||'',_contexto:contexto};
       VIDE_EDITAVEIS[guia.modulo].forEach(campo=>{
         dados[campo]=textoSeguro_(d[campo]||'');
       });
-      if(guia.modulo==='Alunos'&&(!dados.nome||!dados.eol))
-        throw new Error(contexto+': Nome e EOL são obrigatórios.');
+      if(guia.modulo==='Alunos'&&!dados.nome)
+        throw new Error(contexto+': Nome é obrigatório.');
       return dados;
     });
 }
@@ -218,20 +217,22 @@ function vide2Plano_(entrada) {
   });
   if(!Object.keys(agrupadas).length)throw new Error('Nenhuma guia compatível encontrada.');
   const atuais=todos_('Alunos');
-  const eolParaId=new Map(atuais.map(a=>[String(a.eol).trim(),a._id]));
+  const chaveAluno_=a=>String(a.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim() +
+    '|' + String(a.ra||'').trim();
+  const alunoChaveParaId=new Map(atuais.map(a=>[chaveAluno_(a),a._id]));
   const idFonteParaId=new Map(atuais.map(a=>[String(a._id),String(a._id)]));
   const plano={}; const qtd={};
   let quantidadeTotal=0;
   const alunos=agrupadas.Alunos||[];
-  const vistosEol=new Set();
+  const vistosChave=new Set();
   plano.Alunos=[];
   alunos.forEach(d=>{
-    const eol=String(d.eol||'').trim();
-    if(vistosEol.has(eol))throw new Error(d._contexto+': EOL duplicado no arquivo.');
-    vistosEol.add(eol);
-    const idAtual=eolParaId.get(eol)||'';
+    const chave=chaveAluno_(d);
+    if(vistosChave.has(chave))throw new Error(d._contexto+': aluno duplicado no arquivo.');
+    vistosChave.add(chave);
+    const idAtual=alunoChaveParaId.get(chave)||'';
     const idDestino=idAtual||Utilities.getUuid();
-    eolParaId.set(eol,idDestino);
+    alunoChaveParaId.set(chave,idDestino);
     if(d._fonteId){
       if(idFonteParaId.has(d._fonteId)&&idFonteParaId.get(d._fonteId)!==idDestino)
         throw new Error(d._contexto+': identificador de origem duplicado entre alunos.');
@@ -249,9 +250,8 @@ function vide2Plano_(entrada) {
     const existentes=new Set(todos_(modulo).map(d=>vide2Chave_(modulo,d)));
     plano[modulo]=[];
     fonte.forEach(d=>{
-      const id=(d._origemEol&&eolParaId.get(d._origemEol))||
-        (d._refAluno&&idFonteParaId.get(d._refAluno));
-      if(!id)throw new Error(d._contexto+': aluno não localizado. Inclua a aba Alunos ou a coluna EOL.');
+      const id=d._refAluno&&idFonteParaId.get(d._refAluno);
+      if(!id)throw new Error(d._contexto+': aluno não localizado. Inclua a aba Alunos ou o aluno_id correspondente.');
       const novo=Object.assign({},d,{aluno_id:id});
       validarCampos_(modulo,novo);
       const chave=vide2Chave_(modulo,novo);

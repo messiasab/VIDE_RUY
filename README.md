@@ -25,7 +25,7 @@ Mais capturas: [cadastro do aluno](screenshots/03-cadastro-aluno.jpg) · [contat
 | Contatos | Registro de responsáveis, parentesco, telefones e prioridade |
 | Atestados | Período, tipo, abrangência do afastamento (aulas/educação física), informações administrativas e anexos |
 | Atendimentos | Descrição, participante, ação realizada, profissional e encaminhamento |
-| Ocorrências | Registro e impressão com identificação de uso demonstrativo |
+| Ocorrências | Data, e-mail automático do registrante, seleção múltipla em uma coluna, descrição opcional e providências obrigatórias |
 | Documentos | Anexos e modelos não oficiais de matrícula e frequência |
 | Evidências pedagógicas | Cadastro de atividade, objetivo, descrição, responsável e anexos |
 | Educação Especial | Orientações pedagógicas fictícias, sem restrição de acesso por perfil |
@@ -34,6 +34,8 @@ Mais capturas: [cadastro do aluno](screenshots/03-cadastro-aluno.jpg) · [contat
 | Paginação da busca | Até 10 estudantes por página, com navegação Anterior/Próxima |
 
 A leitura de registros é vinculada ao identificador interno do estudante (`aluno_id`). A planilha contém oito abas de dados; a aba oculta `_VIDE_Config` pode guardar a referência à pasta de anexos.
+
+Para atualizar uma planilha existente ao novo cadastro de ocorrências, use **V.I.D.E. — Projeto Integrado → Atualizar estrutura das abas**. A migração substitui as colunas antigas pelos campos atuais e preserva os valores anteriores na descrição da ocorrência.
 
 ## Estrutura de código
 

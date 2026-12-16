@@ -2,15 +2,24 @@
   <button class="secondary back" onclick="ir('port')">← Voltar ao portfólio</button>
   <div class="panel"><h1 id="tituloOcorrencia">Nova ocorrência</h1><p class="muted" id="nomeAlunoOcorrencia"></p>
   <form id="formOcorrencia" class="grid">
-    <input type="hidden" name="_id"><input type="hidden" name="aluno_id">
-    <div class="col6"><label>Responsável notificado / ciente</label><input name="nome_responsavel" maxlength="150"></div>
-    <div class="col3"><label>Telefone</label><input name="telefone" maxlength="40"></div>
-    <div class="col3"><label>Data do fato *</label><input name="data" type="date" required></div>
-    <div class="col8"><label>Profissional que registra *</label><input name="responsavel_registro" required maxlength="150"></div>
-    <div class="col4"><label>RF / matrícula</label><input name="rf_registro" maxlength="40"></div>
-    <div class="col12"><label>Relato objetivo *</label><textarea name="relato" required maxlength="4000"></textarea></div>
-    <div class="col12"><label>Estratégia / mediação</label><textarea name="estrategia" maxlength="4000"></textarea></div>
-    <div class="col12"><label>Encaminhamento / resolução</label><textarea name="encaminhamento" maxlength="4000"></textarea></div>
+    <input type="hidden" name="_id"><input type="hidden" name="aluno_id"><input type="hidden" name="email_registro" id="emailRegistroOcorrencia">
+    <div class="col4"><label>Data da ocorrência *</label><input name="data" type="date" required></div>
+    <fieldset class="col12"><legend>Ocorrência *</legend>
+      <label><input type="checkbox" name="ocorrencia" value="Agressão Física"> Agressão Física</label>
+      <label><input type="checkbox" name="ocorrencia" value="Bullying"> Bullying</label>
+      <label><input type="checkbox" name="ocorrencia" value="Conversas paralelas durante a explicação"> Conversas paralelas durante a explicação</label>
+      <label><input type="checkbox" name="ocorrencia" value="Estragar mobiliários/equipamentos escolar"> Estragar mobiliários/equipamentos escolar</label>
+      <label><input type="checkbox" name="ocorrencia" value="Não realizar as atividades"> Não realizar as atividades</label>
+      <label><input type="checkbox" name="ocorrencia" value="Não trazer material escolar"> Não trazer material escolar</label>
+      <label><input type="checkbox" name="ocorrencia" value="Ofender Professor/colegas"> Ofender Professor/colegas</label>
+      <label><input type="checkbox" name="ocorrencia" value="Permanecer no corredor após entrada do Professor em sala"> Permanecer no corredor após entrada do Professor em sala</label>
+      <label><input type="checkbox" name="ocorrencia" value="Sair da sala antes de tocar o sinal"> Sair da sala antes de tocar o sinal</label>
+      <label><input type="checkbox" name="ocorrencia" value="Usar o celular em horário inadequado"> Usar o celular em horário inadequado</label>
+      <label><input type="checkbox" name="ocorrencia" value="Importunação Sexual"> Importunação Sexual</label>
+      <label><input type="checkbox" name="ocorrencia" value="Sair da sala sem autorização"> Sair da sala sem autorização</label>
+    </fieldset>
+    <div class="col12"><label>Descrição da ocorrência</label><textarea name="descricao_ocorrencia" maxlength="4000"></textarea></div>
+    <div class="col12"><label>Providências tomadas em sala de aula *</label><textarea name="providencias" required maxlength="4000" placeholder="Ex.: Conversa com o estudante, encaminhamento para gestão"></textarea></div>
     <div class="col12 actions"><button class="secondary" type="reset">Limpar</button><button class="primary" type="submit">Salvar ocorrência</button></div>
   </form></div>
 </section>

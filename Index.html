@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head><base target="_top"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V.I.D.E. — Projeto Integrado</title>
+<title>V.I.D.E. — Ruy de Mello Junqueira</title>
 <style>
   :root { --blue:#17477d; --blue2:#0d65a6; --border:#dbe3ee; --txt:#1e293b; --muted:#526174; --bg:#f4f7fb; --green:#187a57; }
   * { box-sizing:border-box; }
@@ -153,14 +153,14 @@
 
 </head>
 <body><header class="topbar"><div><strong>V.I.D.E.</strong><span class="subbrand">Visibilidade de Dados Estudantis</span></div>
-<span class="tag">PROTÓTIPO ACADÊMICO — SOMENTE DADOS FICTÍCIOS</span></header>
+<span class="tag">PROTÓTIPO ACADÊMICO</span></header>
 <main class="wrapper"><div id="aviso" class="aviso" role="alert" aria-live="polite" hidden></div>
 <section id="view-busca" class="view">
   <h1>Busca de estudantes</h1>
   <p class="muted">Localize um estudante para acessar seu portfólio ou cadastrar um novo estudante fictício.</p>
   <div class="panel">
     <form id="formBusca" class="grid">
-      <div class="col6"><label for="termo">Nome do aluno, EOL ou RA</label><input id="termo" placeholder="Nome ou identificação"></div>
+      <div class="col6"><label for="termo">Nome do aluno, RA ou aluno tutor</label><input id="termo" placeholder="Nome ou identificação"></div>
       <div class="col3"><label for="serieFiltro">Ano / série</label><input id="serieFiltro" placeholder="Ex.: 1º Ano"></div>
       <div class="col3"><label for="periodoFiltro">Período</label><select id="periodoFiltro"><option value="">Todos</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></div>
       <div class="col12 actions"><button type="reset" class="secondary">Limpar filtros</button><button class="primary" type="submit">Buscar</button><button class="success" type="button" onclick="novoAluno()">+ Cadastrar aluno fictício</button><button class="secondary" type="button" onclick="abrirImportacaoV2()">Importar planilha (Excel / CSV)</button></div>
@@ -172,13 +172,11 @@
     <span class="import-id-icon" aria-hidden="true">i</span>
     <div>
       <strong class="import-id-title">ID gerado automaticamente</strong>
-      <p class="import-id-full">Você não precisa preencher o campo <code>_id</code> na aba <strong>Alunos</strong>. Informe <strong>Nome</strong> e <strong>EOL</strong>, que são obrigatórios. Ao confirmar a importação, o V.I.D.E. gera automaticamente um ID único para cada novo aluno.</p>
-      <p class="import-id-short">Na aba <strong>Alunos</strong>, informe <strong>Nome e EOL</strong>. O campo <code>_id</code> é gerado automaticamente.</p>
+      <p class="import-id-full">Você não precisa preencher o campo <code>_id</code> na aba <strong>Alunos</strong>. Informe o <strong>Nome</strong>, que é obrigatório. Ao confirmar a importação, o V.I.D.E. gera automaticamente um ID único para cada novo aluno.</p>
+      <p class="import-id-short">Na aba <strong>Alunos</strong>, informe o <strong>Nome</strong>. O campo <code>_id</code> é gerado automaticamente.</p>
     </div>
   </div>
-  <div class="import-security-banner" role="note" aria-label="Atenção: somente dados fictícios">
-    <strong>Atenção: somente dados fictícios.</strong> Este é um protótipo acadêmico, não preparado para operar com dados reais de estudantes.
-  </div>
+ 
   <details class="import-flow" id="etapasImportacaoV2" open>
     <summary class="import-flow-title">Como funciona a importação <span class="import-flow-hint">3 etapas · clique para expandir ou recolher</span></summary>
     <div class="import-flow-steps">
@@ -205,8 +203,8 @@
   <p class="import-footnote">Excel: várias abas • CSV: uma aba • Limite de 5 MB por arquivo.</p>
   <details class="import-details">
     <summary><span class="import-details-summary-wrap"><span class="import-details-icon" aria-hidden="true">?</span><span>Como preparar a planilha, vincular registros e entender os limites<span class="import-details-caption">Orientações sobre campos, IDs, vínculos entre abas e formatos aceitos.</span></span></span></summary>
-    <p><strong>Identificadores:</strong> para cadastrar alunos, Nome e EOL são obrigatórios. O <code>_id</code> pode ficar vazio, pois será gerado automaticamente. EOLs já cadastrados são ignorados, sem alterar registros existentes.</p>
-    <p><strong>Registros de outras abas:</strong> indique o aluno por seu EOL ou por <code>aluno_id</code> correspondente ao <code>_id</code> da aba Alunos do arquivo de origem. Para usar <code>aluno_id</code>, os IDs dos alunos na origem precisam estar preenchidos. Novos registros recebem IDs próprios.</p>
+    <p><strong>Identificadores:</strong> para cadastrar alunos, o Nome é obrigatório. O <code>_id</code> pode ficar vazio, pois será gerado automaticamente.</p>
+    <p><strong>Registros de outras abas:</strong> indique o aluno por <code>aluno_id</code> correspondente ao <code>_id</code> da aba Alunos do arquivo de origem. Os IDs dos alunos na origem precisam estar preenchidos. Novos registros recebem IDs próprios.</p>
     <p><strong>Abas aceitas:</strong> Alunos, Contatos, Atestados, Atendimentos (Registros), Ocorrências, Evidências e Educação Especial. <strong>Não importa</strong> Anexos, Notas, Usuários, arquivos ou senhas. Limite de 5 MB por arquivo e 3.000 linhas por aba.</p>
     <p><strong>Verificação:</strong> o botão Verificar planilha confere os dados e apresenta um resumo sem gravar registros. Somente Confirmar importação adiciona registros.</p>
     <p><strong>Segurança:</strong> uma implantação real exigiria LGPD, controle de acesso por perfil, segurança, homologação, backup, suporte e manutenção contínua. Utilize apenas dados fictícios neste protótipo.</p>
@@ -228,8 +226,8 @@
 </div>
 <div class="panel" id="painelImportacaoCSV" hidden>
     <h2>Importação em lote — somente alunos fictícios</h2>
-    <p class="muted">Selecione um CSV UTF-8 exportado do Google Planilhas ou Excel. Obrigatórias: <strong>Nome</strong> e <strong>EOL</strong>. Outras colunas compatíveis serão aproveitadas. Não inclua dados reais de estudantes.</p>
-    <p class="help">Limites: 1 MB e 2.000 linhas. IDs do arquivo serão ignorados e substituídos por IDs únicos do V.I.D.E. EOLs já cadastrados serão ignorados, sem alterar registros existentes.</p>
+    <p class="muted">Selecione um CSV UTF-8 exportado do Google Planilhas ou Excel. Obrigatória: <strong>Nome</strong>. Outras colunas compatíveis serão aproveitadas. Não inclua dados reais de estudantes.</p>
+    <p class="help">Limites: 1 MB e 2.000 linhas. IDs do arquivo serão ignorados e substituídos por IDs únicos do V.I.D.E. Alunos já cadastrados com o mesmo nome e RA serão preservados.</p>
     <div class="stack">
       <input id="arquivoImportacaoCSV" type="file" accept=".csv,text/csv" style="max-width:520px" onchange="limparAnaliseCSV()">
       <button type="button" class="secondary" id="botaoAnalisarCSV" onclick="analisarCSV()">Analisar arquivo</button>
@@ -238,7 +236,7 @@
     <div id="resultadoImportacaoCSV" class="aviso" style="margin-top:14px" role="status" aria-live="polite" hidden></div>
     <div class="actions"><button id="botaoConfirmarCSV" type="button" class="primary" onclick="confirmarCSV()" hidden>Confirmar importação</button></div>
   </div>
-  <div class="panel"><h2>Resultados <span class="pill" id="contagem">0 encontrados</span></h2><div class="table-scroll"><table><thead><tr><th>EOL / RA</th><th>Nome</th><th>Série</th><th>Turma</th><th>Período</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="resultadoAlunos"></tbody></table></div><div class="paginacao-alunos" id="paginacaoAlunos" hidden><span id="intervaloAlunos"></span><div class="paginacao-botoes"><button type="button" class="secondary" id="paginaAnterior" onclick="mudarPaginaAlunos(-1)">Anterior</button><span id="indicadorPagina"></span><button type="button" class="secondary" id="proximaPagina" onclick="mudarPaginaAlunos(1)">Próxima</button></div></div></div>
+  <div class="panel"><h2>Resultados <span class="pill" id="contagem">0 encontrados</span></h2><div class="table-scroll"><table><thead><tr><th>RA / Aluno tutor</th><th>Nome</th><th>Série</th><th>Turma</th><th>Período</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="resultadoAlunos"></tbody></table></div><div class="paginacao-alunos" id="paginacaoAlunos" hidden><span id="intervaloAlunos"></span><div class="paginacao-botoes"><button type="button" class="secondary" id="paginaAnterior" onclick="mudarPaginaAlunos(-1)">Anterior</button><span id="indicadorPagina"></span><button type="button" class="secondary" id="proximaPagina" onclick="mudarPaginaAlunos(1)">Próxima</button></div></div></div>
 </section>
 
 <section id="view-port" class="view" hidden>
@@ -274,7 +272,7 @@
     <form id="formAluno" class="grid">
       <input type="hidden" name="_id" id="alunoRegistroId">
       <div class="col8"><label for="alunoNome">Nome *</label><input id="alunoNome" name="nome" required maxlength="150"></div>
-      <div class="col4"><label for="alunoEol">EOL *</label><input id="alunoEol" name="eol" required maxlength="35"></div>
+      <div class="col4"><label for="alunoTutor">Aluno tutor</label><input id="alunoTutor" name="aluno_tutor" maxlength="150"></div>
       <div class="col4"><label>RA</label><input name="ra" maxlength="35"></div><div class="col4"><label>Série</label><input name="serie" maxlength="65"></div><div class="col4"><label>Turma</label><input name="turma" maxlength="35"></div>
       <div class="col4"><label>Período</label><select name="periodo"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></div>
       <div class="col4"><label>Situação</label><select name="situacao"><option>Matriculado</option><option>Transferido</option><option>Inativo</option><option>Desistente</option><option>Outros</option></select></div>
@@ -316,15 +314,24 @@
   <button class="secondary back" onclick="ir('port')">← Voltar ao portfólio</button>
   <div class="panel"><h1 id="tituloOcorrencia">Nova ocorrência</h1><p class="muted" id="nomeAlunoOcorrencia"></p>
   <form id="formOcorrencia" class="grid">
-    <input type="hidden" name="_id"><input type="hidden" name="aluno_id">
-    <div class="col6"><label>Responsável notificado / ciente</label><input name="nome_responsavel" maxlength="150"></div>
-    <div class="col3"><label>Telefone</label><input name="telefone" maxlength="40"></div>
-    <div class="col3"><label>Data do fato *</label><input name="data" type="date" required></div>
-    <div class="col8"><label>Profissional que registra *</label><input name="responsavel_registro" required maxlength="150"></div>
-    <div class="col4"><label>RF / matrícula</label><input name="rf_registro" maxlength="40"></div>
-    <div class="col12"><label>Relato objetivo *</label><textarea name="relato" required maxlength="4000"></textarea></div>
-    <div class="col12"><label>Estratégia / mediação</label><textarea name="estrategia" maxlength="4000"></textarea></div>
-    <div class="col12"><label>Encaminhamento / resolução</label><textarea name="encaminhamento" maxlength="4000"></textarea></div>
+    <input type="hidden" name="_id"><input type="hidden" name="aluno_id"><input type="hidden" name="email_registro" id="emailRegistroOcorrencia">
+    <div class="col4"><label>Data da ocorrência *</label><input name="data" type="date" required></div>
+    <fieldset class="col12"><legend>Ocorrência *</legend>
+      <label><input type="checkbox" name="ocorrencia" value="Agressão Física"> Agressão Física</label>
+      <label><input type="checkbox" name="ocorrencia" value="Bullying"> Bullying</label>
+      <label><input type="checkbox" name="ocorrencia" value="Conversas paralelas durante a explicação"> Conversas paralelas durante a explicação</label>
+      <label><input type="checkbox" name="ocorrencia" value="Estragar mobiliários/equipamentos escolar"> Estragar mobiliários/equipamentos escolar</label>
+      <label><input type="checkbox" name="ocorrencia" value="Não realizar as atividades"> Não realizar as atividades</label>
+      <label><input type="checkbox" name="ocorrencia" value="Não trazer material escolar"> Não trazer material escolar</label>
+      <label><input type="checkbox" name="ocorrencia" value="Ofender Professor/colegas"> Ofender Professor/colegas</label>
+      <label><input type="checkbox" name="ocorrencia" value="Permanecer no corredor após entrada do Professor em sala"> Permanecer no corredor após entrada do Professor em sala</label>
+      <label><input type="checkbox" name="ocorrencia" value="Sair da sala antes de tocar o sinal"> Sair da sala antes de tocar o sinal</label>
+      <label><input type="checkbox" name="ocorrencia" value="Usar o celular em horário inadequado"> Usar o celular em horário inadequado</label>
+      <label><input type="checkbox" name="ocorrencia" value="Importunação Sexual"> Importunação Sexual</label>
+      <label><input type="checkbox" name="ocorrencia" value="Sair da sala sem autorização"> Sair da sala sem autorização</label>
+    </fieldset>
+    <div class="col12"><label>Descrição da ocorrência</label><textarea name="descricao_ocorrencia" maxlength="4000"></textarea></div>
+    <div class="col12"><label>Providências tomadas em sala de aula *</label><textarea name="providencias" required maxlength="4000" placeholder="Ex.: Conversa com o estudante, encaminhamento para gestão"></textarea></div>
     <div class="col12 actions"><button class="secondary" type="reset">Limpar</button><button class="primary" type="submit">Salvar ocorrência</button></div>
   </form></div>
 </section>
@@ -623,7 +630,7 @@ async function analisarCSV(){
     conteudoCSVAnalisado=conteudo;
     const info=document.getElementById('resultadoImportacaoCSV');
     info.textContent='Linhas analisadas: '+analise.total+' | Novos alunos: '+analise.novos+
-      ' | EOLs existentes (não serão alterados): '+analise.jaExistentes+
+      ' | Alunos existentes (não serão alterados): '+analise.jaExistentes+
       '. Campos reconhecidos: '+analise.campos.join(', ')+'.'+
       (analise.ignorados.length?' Colunas ignoradas: '+analise.ignorados.join(', ')+'.':'');
     info.hidden=false;
@@ -640,7 +647,7 @@ async function confirmarCSV(){
   try{
     const resposta=await pedir('importarAlunosCSV',conteudoCSVAnalisado);
     document.getElementById('resultadoImportacaoCSV').textContent='Importação concluída: '+
-      resposta.importados+' alunos adicionados; '+resposta.ignorados+' EOLs existentes ignorados.';
+      resposta.importados+' alunos adicionados; '+resposta.ignorados+' alunos existentes ignorados.';
     botao.hidden=true;conteudoCSVAnalisado=null;
     document.getElementById('arquivoImportacaoCSV').value='';
     aviso('Importação concluída. '+resposta.importados+' estudantes fictícios adicionados.');
@@ -662,24 +669,43 @@ function pedir(fn,...args){return new Promise((resolve,reject)=>{if(typeof googl
  google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args);});}
 async function executar(fn){try{aviso('');return await fn();}catch(err){aviso(err?.message||String(err),true);return null;}}
 function ir(pag){if(pag==='port'&&!app.aluno)return ir('busca');if(pag==='busca')fecharAnexos();app.tela=pag;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+pag);if(pag==='busca')buscar();if(pag==='port')renderizarPortfolio();window.scrollTo(0,0);}
-function dadosForm(id){return Object.fromEntries(new FormData(document.getElementById(id)).entries());}
-function preencherForm(id,obj){const form=document.getElementById(id);form.reset();Object.entries(obj||{}).forEach(([k,v])=>{const input=form.elements.namedItem(k);if(input&&'value'in input)input.value=String(v??'');});}
+function dadosForm(id){const form=document.getElementById(id);const dados=Object.fromEntries(new FormData(form).entries());if(id==='formOcorrencia'){dados.ocorrencia=Array.from(form.querySelectorAll('input[name="ocorrencia"]:checked')).map(input=>input.value).join('; ');}return dados;}
+function preencherForm(id,obj){
+  const form=document.getElementById(id);
+  form.reset();
+  Object.entries(obj||{}).forEach(([k,v])=>{
+    if(id==='formOcorrencia'&&['ocorrencia','email_registro'].includes(k))return;
+    const input=form.elements.namedItem(k);
+    if(input&&'value'in input)input.value=String(v??'');
+  });
+  if(id==='formOcorrencia'){
+    const valores=String(obj?.ocorrencia||'').split(';').map(v=>v.trim()).filter(Boolean);
+    const caixas=Array.from(form.querySelectorAll('input[name="ocorrencia"]'));
+    const permitidos=new Set(caixas.map(input=>input.value));
+    caixas.forEach(input=>{input.checked=valores.includes(input.value);});
+      const naoReconhecidos=valores.filter(v=>!permitidos.has(v));
+    if(naoReconhecidos.length){
+      const descricao=form.elements.namedItem('descricao_ocorrencia');
+      descricao.value=[descricao.value,naoReconhecidos.join('; ')].filter(Boolean).join('\n');
+    }
+  }
+}
 async function buscar(paginaSolicitada){const pagina=Number.isSafeInteger(paginaSolicitada)&&paginaSolicitada>0?paginaSolicitada:1;const seq=++buscaSeq;const filtros={termo:document.getElementById('termo').value,serie:document.getElementById('serieFiltro').value,periodo:document.getElementById('periodoFiltro').value,pagina:pagina};
 const r=await executar(()=>pedir('pesquisarAlunos',filtros));if(seq!==buscaSeq||app.tela!=='busca'||!r)return;
 paginaBusca=r.pagina||1;totalPaginasBusca=r.totalPaginas||1;document.getElementById('contagem').textContent=r.total+' encontrados';const corpo=document.getElementById('resultadoAlunos');
-corpo.innerHTML=r.alunos.length?r.alunos.map(a=>`<tr><td>${e(a.eol)}<div class="muted">${e(a.ra)}</div></td><td><strong>${e(a.nome)}</strong></td><td>${e(a.serie)}</td><td>${e(a.turma)}</td><td>${e(a.periodo)}</td><td>${e(a.situacao)}</td><td><button class="primary" data-acao="abrir-aluno" data-id="${e(a._id)}">Ver detalhes</button></td></tr>`).join('') :'<tr><td colspan="7" class="empty">Nenhum estudante encontrado.</td></tr>';const p=document.getElementById('paginacaoAlunos');p.hidden=!r.total;document.getElementById('intervaloAlunos').textContent=r.total?'Exibindo '+((paginaBusca-1)*10+1)+'–'+Math.min(paginaBusca*10,r.total)+' de '+r.total:'';document.getElementById('indicadorPagina').textContent='Página '+paginaBusca+' de '+totalPaginasBusca;document.getElementById('paginaAnterior').disabled=paginaBusca<=1;document.getElementById('proximaPagina').disabled=paginaBusca>=totalPaginasBusca;}
+corpo.innerHTML=r.alunos.length?r.alunos.map(a=>`<tr><td>${e(a.ra)}<div class="muted">${e(a.aluno_tutor)}</div></td><td><strong>${e(a.nome)}</strong></td><td>${e(a.serie)}</td><td>${e(a.turma)}</td><td>${e(a.periodo)}</td><td>${e(a.situacao)}</td><td><button class="primary" data-acao="abrir-aluno" data-id="${e(a._id)}">Ver detalhes</button></td></tr>`).join('') :'<tr><td colspan="7" class="empty">Nenhum estudante encontrado.</td></tr>';const p=document.getElementById('paginacaoAlunos');p.hidden=!r.total;document.getElementById('intervaloAlunos').textContent=r.total?'Exibindo '+((paginaBusca-1)*10+1)+'–'+Math.min(paginaBusca*10,r.total)+' de '+r.total:'';document.getElementById('indicadorPagina').textContent='Página '+paginaBusca+' de '+totalPaginasBusca;document.getElementById('paginaAnterior').disabled=paginaBusca<=1;document.getElementById('proximaPagina').disabled=paginaBusca>=totalPaginasBusca;}
 function mudarPaginaAlunos(d){const p=paginaBusca+d;if(p>=1&&p<=totalPaginasBusca)buscar(p);}
 
 async function abrirAluno(id){const seq=++alunoSeq;const a=await executar(()=>pedir('obterAluno',id));if(!a||seq!==alunoSeq||app.tela!=='busca')return;app.aluno=a;app.modulo='Contatos';ir('port');}
 function renderizarPortfolio(){if(!app.aluno)return;const a=app.aluno;if(app.anexo&&app.anexo.aluno_id!==a._id)fecharAnexos();
-document.getElementById('resumoAluno').innerHTML=`<h1>${e(a.nome)}</h1><small>EOL: ${e(a.eol)} | RA: ${e(a.ra)} | Série: ${e(a.serie)} | Turma: ${e(a.turma)} | Período: ${e(a.periodo)} | Situação: ${e(a.situacao)}</small>`;
+document.getElementById('resumoAluno').innerHTML=`<h1>${e(a.nome)}</h1><small>RA: ${e(a.ra)} | Aluno tutor: ${e(a.aluno_tutor)} | Série: ${e(a.serie)} | Turma: ${e(a.turma)} | Período: ${e(a.periodo)} | Situação: ${e(a.situacao)}</small>`;
 trocarAba(app.modulo);}
 function infoReg(m,r){if(m==='Contatos')return `<p><b>Parentesco:</b> ${e(r.parentesco)} | <b>Telefone:</b> ${e(r.telefone)} | <b>WhatsApp:</b> ${e(r.whatsapp)} | <b>E-mail:</b> ${e(r.email)} | <b>Prioridade:</b> ${e(r.prioridade)}</p><p>${e(r.observacao)}</p>`;
 if(m==='Atestados')return `<p><b>Período:</b> ${fd(r.data_inicio)} a ${fd(r.data_fim)} | <b>Dias:</b> ${e(r.numero_dias)} | <b>CID:</b> ${e(r.cid)} | <b>Afastamento:</b> ${e(r.abrangencia||'Não informado')}</p><p><b>Motivo:</b> ${e(r.conteudo)} | <b>Observações:</b> ${e(r.observacao)}</p>`;
 if(m==='Atendimentos')return `<p><b>Data:</b> ${fd(r.data)} | <b>Participante:</b> ${e(r.nome_responsavel)}</p><p><b>Descrição:</b> ${e(r.descricao)} | <b>Ação:</b> ${e(r.acao_realizada)}</p><p><b>Encaminhamento:</b> ${e(r.encaminhamento)} | <b>Observação:</b> ${e(r.observacao)}</p>`;
 if(m==='Evidencias')return `<p><b>Data:</b> ${fd(r.data)} | <b>Objetivo:</b> ${e(r.objetivo)}</p><p><b>Descrição:</b> ${e(r.descricao)}</p><p><b>Responsável:</b> ${e(r.responsavel_registro)} | <b>Observações:</b> ${e(r.observacao)}</p>`;
 if(m==='EducacaoEspecial')return `<p><b>Data:</b> ${fd(r.data)} | <b>Orientações:</b> ${e(r.orientacao)}</p><p><b>Responsável:</b> ${e(r.responsavel_registro)} | <b>Observações:</b> ${e(r.observacao)}</p><p class="help">Somente demonstração fictícia; sem controle de acesso por perfil.</p>`;
-return `<p><b>Data:</b> ${fd(r.data)} | <b>Registrado por:</b> ${e(r.responsavel_registro)} | <b>RF:</b> ${e(r.rf_registro)}</p><p><b>Relato:</b> ${e(r.relato)}</p><p><b>Estratégia:</b> ${e(r.estrategia)}</p><p><b>Encaminhamento:</b> ${e(r.encaminhamento)}</p>`;}
+return `<p><b>Data:</b> ${fd(r.data)} | <b>E-mail do registro:</b> ${e(r.email_registro)}</p><p><b>Ocorrência:</b> ${e(r.ocorrencia)}</p><p><b>Descrição:</b> ${e(r.descricao_ocorrencia||'Não informada')}</p><p><b>Providências:</b> ${e(r.providencias)}</p>`;}
 function cardAnexo(a){return `<article class="record"><strong>${e(a.nome)}</strong> <span class="muted">(${e(a.modulo)}) — ${e(a.criado_em)}</span><div class="filelinks">
 <a href="${e(a.visualizar)}" target="_blank" rel="noopener">Visualizar</a><a href="${e(a.baixar)}" target="_blank" rel="noopener">Baixar</a>
 <button class="action-attach" data-acao="substituir-anexo" data-id="${e(a._id)}">Substituir</button><button class="danger" data-acao="excluir-anexo" data-id="${e(a._id)}">Excluir</button></div></article>`;}
@@ -702,26 +728,27 @@ const regs=await executar(()=>pedir('listarRegistros',modulo,idAluno));
 if(seq!==abaSeq||app.tela!=='port'||!app.aluno||app.aluno._id!==idAluno||app.modulo!==modulo)return;
 if(!regs){lista.innerHTML='';return;}
 lista.innerHTML=(modulo==='EducacaoEspecial'?'<div class="special"><b>Uso demonstrativo:</b> sem permissões por perfil. Não anexe informações reais de estudantes.</div>':'')+(regs.length?regs.map(r=>{
- const titulo=modulo==='Contatos'?r.nome:modulo==='Atestados'?r.tipo:modulo==='Atendimentos'?r.tipo:modulo==='Evidencias'?r.atividade:modulo==='EducacaoEspecial'?r.tipo_documento:(r.relato||'Ocorrência').slice(0,120);
+ const titulo=modulo==='Contatos'?r.nome:modulo==='Atestados'?r.tipo:modulo==='Atendimentos'?r.tipo:modulo==='Evidencias'?r.atividade:modulo==='EducacaoEspecial'?r.tipo_documento:(r.ocorrencia||'Ocorrência').slice(0,120);
  return `<article class="record"><h3>${e(titulo)}</h3>${infoReg(modulo,r)}<div class="stack"><button class="action-edit" data-acao="editar-registro" data-id="${e(r._id)}">Editar</button>
 <button class="danger" data-acao="excluir-registro" data-id="${e(r._id)}">Excluir</button>`+
  (modulo==='Contatos'?'':`<button class="action-attach" data-acao="anexos" data-modulo="${e(modulo)}" data-id="${e(r._id)}">Anexos</button>`)+
  (modulo==='Ocorrencias'?`<button class="action-print" data-acao="imprimir" data-id="${e(r._id)}">Imprimir ocorrência</button>`:'')+'</div></article>';}).join(''):'<div class="empty">Nenhum registro cadastrado para este estudante.</div>');
 }
-function novoRegistro(){if(!app.aluno)return aviso('Selecione um estudante.',true);const m=app.modulo;if(m==='Documentos'){abrirAnexos('Documentos','');return;}
+async function novoRegistro(){if(!app.aluno)return aviso('Selecione um estudante.',true);const m=app.modulo;if(m==='Documentos'){abrirAnexos('Documentos','');return;}
 const form=FORMULARIOS[m];preencherForm(form,{_id:'',aluno_id:app.aluno._id});
 if(['Ocorrencias','Atendimentos','Evidencias','EducacaoEspecial'].includes(m))document.getElementById(form).elements.namedItem('data').value=hojeLocal();
+if(m==='Ocorrencias'){const email=await executar(()=>pedir('obterEmailUsuario'));if(!email)return;document.getElementById('emailRegistroOcorrencia').value=email;}
 if(m==='Atestados'){document.getElementById(form).elements.namedItem('data_inicio').value=hojeLocal();document.getElementById(form).elements.namedItem('data_fim').value=hojeLocal();}
 const suf={Contatos:'Contato',Atestados:'Atestado',Atendimentos:'Atendimento',Ocorrencias:'Ocorrencia',Evidencias:'Evidencia',EducacaoEspecial:'EducacaoEspecial'}[m];
 document.getElementById('nomeAluno'+suf).textContent='Aluno: '+app.aluno.nome;
 document.getElementById('titulo'+suf).textContent='Novo '+ROTULOS[m];ir(PAGINAS[m]);}
 async function editarRegistro(id){const m=app.modulo,r=await executar(()=>pedir('obterRegistro',m,id));if(!r||!app.aluno||r.aluno_id!==app.aluno._id)return;
-novoRegistro();preencherForm(FORMULARIOS[m],r);const suf={Contatos:'Contato',Atestados:'Atestado',Atendimentos:'Atendimento',Ocorrencias:'Ocorrencia',Evidencias:'Evidencia',EducacaoEspecial:'EducacaoEspecial'}[m];
+await novoRegistro();if(app.aluno._id!==r.aluno_id||app.modulo!==m)return;preencherForm(FORMULARIOS[m],r);const suf={Contatos:'Contato',Atestados:'Atestado',Atendimentos:'Atendimento',Ocorrencias:'Ocorrencia',Evidencias:'Evidencia',EducacaoEspecial:'EducacaoEspecial'}[m];
 document.getElementById('titulo'+suf).textContent='Editar '+ROTULOS[m];}
 async function excluirRegistroDaTela(id){const m=app.modulo;if(!confirm('Excluir este registro fictício? Não será possível desfazer.'))return;
 const r=await executar(()=>pedir('excluirRegistro',m,id));if(r?.sucesso){aviso('Registro excluído.');trocarAba(m);}}
-async function salvarModulo(ev,m){ev.preventDefault();const b=ev.currentTarget.querySelector('[type=submit]');b.disabled=true;
-try{const r=await executar(()=>pedir('salvarRegistro',m,dadosForm(FORMULARIOS[m])));if(!r?.sucesso)return;
+async function salvarModulo(ev,m){ev.preventDefault();const dados=dadosForm(FORMULARIOS[m]);if(m==='Ocorrencias'&&!dados.ocorrencia){aviso('Selecione pelo menos uma ocorrência.',true);return;}const b=ev.currentTarget.querySelector('[type=submit]');b.disabled=true;
+try{const r=await executar(()=>pedir('salvarRegistro',m,dados));if(!r?.sucesso)return;
 aviso('Registro '+r.acao+' com sucesso.');if(m==='Alunos'){const a=await executar(()=>pedir('obterAluno',r.id));if(a){app.aluno=a;app.modulo='Contatos';ir('port');}}else ir('port');}finally{b.disabled=false;}}
 function novoAluno(){fecharAnexos();app.aluno=null;preencherForm('formAluno',{_id:''});document.getElementById('tituloAluno').textContent='Cadastrar estudante fictício';ir('Cad_Aluno');}
 function editarAlunoAtual(){if(!app.aluno)return;preencherForm('formAluno',app.aluno);document.getElementById('tituloAluno').textContent='Editar dados do estudante';ir('Cad_Aluno');}
@@ -762,11 +789,11 @@ function imprimirHTML(titulo,conteudo){const w=window.open('','_blank');if(!w){a
 w.document.open();w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${e(titulo)}</title><style>body{font:15px Arial,sans-serif;margin:35px;color:#222}h1{font-size:23px}h2{font-size:18px}.mark{color:#a22;border:2px solid #a22;padding:12px;font-weight:bold;margin-bottom:25px}p{line-height:1.6;white-space:pre-wrap}hr{border:0;border-top:1px solid #ddd;margin:20px 0}@media print{.mark{color:#a22}}</style></head><body><div class="mark">PROTÓTIPO ACADÊMICO — DADOS FICTÍCIOS — SEM VALIDADE OFICIAL</div><h1>${e(titulo)}</h1>${conteudo}<hr><p>Documento demonstrativo gerado pelo V.I.D.E.</p></body></html>`);w.document.close();w.focus();return w;}
 async function imprimirOcorrencia(id){const w=window.open('','_blank');if(!w){aviso('Permita pop-ups para imprimir.',true);return;}
 w.document.write('<p>Preparando ocorrência...</p>');const r=await executar(()=>pedir('obterRegistro','Ocorrencias',id));if(!r||!app.aluno||r.aluno_id!==app.aluno._id){w.close();return;}
-const a=app.aluno;const corpo=`<p><b>Estudante:</b> ${e(a.nome)} | <b>EOL:</b> ${e(a.eol)}</p><p><b>Data:</b> ${fd(r.data)}</p><p><b>Registrado por:</b> ${e(r.responsavel_registro)} | <b>RF:</b> ${e(r.rf_registro)}</p><h2>Relato</h2><p>${e(r.relato)}</p><h2>Estratégia</h2><p>${e(r.estrategia)}</p><h2>Encaminhamento</h2><p>${e(r.encaminhamento)}</p>`;
+const a=app.aluno;const corpo=`<p><b>Estudante:</b> ${e(a.nome)} | <b>RA:</b> ${e(a.ra)} | <b>Aluno tutor:</b> ${e(a.aluno_tutor)}</p><p><b>Data:</b> ${fd(r.data)}</p><p><b>E-mail:</b> ${e(r.email_registro)}</p><h2>Ocorrência</h2><p>${e(r.ocorrencia)}</p><h2>Descrição</h2><p>${e(r.descricao_ocorrencia||'Não informada')}</p><h2>Providências tomadas</h2><p>${e(r.providencias)}</p>`;
 // Reutiliza a janela já aberta: não sofre bloqueio de pop-ups após chamada assíncrona.
 w.document.open();w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Ocorrência</title><style>body{font:15px Arial;margin:36px}p{line-height:1.6;white-space:pre-wrap}.mark{border:2px solid #a22;color:#a22;padding:12px;font-weight:bold}</style></head><body><p class="mark">PROTÓTIPO ACADÊMICO — DADOS FICTÍCIOS — SEM VALIDADE OFICIAL</p><h1>Registro de ocorrência</h1>${corpo}</body></html>`);w.document.close();w.focus();w.print();}
 function emitirDeclaracao(tipo){if(!app.aluno)return;const a=app.aluno;
-let corpo=`<p><b>Aluno:</b> ${e(a.nome)}</p><p><b>EOL:</b> ${e(a.eol)}</p><p><b>Série/Turma:</b> ${e(a.serie)} / ${e(a.turma)}</p><p><b>Situação cadastrada:</b> ${e(a.situacao)}</p>`;
+let corpo=`<p><b>Aluno:</b> ${e(a.nome)}</p><p><b>RA:</b> ${e(a.ra)}</p><p><b>Aluno tutor:</b> ${e(a.aluno_tutor)}</p><p><b>Série/Turma:</b> ${e(a.serie)} / ${e(a.turma)}</p><p><b>Situação cadastrada:</b> ${e(a.situacao)}</p>`;
 if(tipo==='frequencia')corpo+='<p><b>Frequência:</b> não disponível neste protótipo. Deve ser comprovada pela escola com base nos registros oficiais.</p>';
 else corpo+='<p>Modelo de declaração de matrícula para revisão e preenchimento pela instituição. Não comprova matrícula real.</p>';
 const w=imprimirHTML(tipo==='frequencia'?'Modelo de Declaração de Frequência':'Modelo de Declaração de Matrícula',corpo);
@@ -794,12 +821,12 @@ async function imprimirRelatorioIndividual(ev){
   function secao(titulo,registros,descrever){return `<h2>${e(titulo)} (${registros.length})</h2>`+
     (registros.length?registros.map(r=>`<div class="registro">${descrever(r)}</div>`).join(''):'<p>Nenhum registro encontrado no período.</p>');}
   const a=dados.aluno;
-  let corpo=`${item('Estudante',a.nome)}${item('EOL',a.eol)}${item('RA',a.ra)}`+
+  let corpo=`${item('Estudante',a.nome)}${item('RA',a.ra)}${item('Aluno tutor',a.aluno_tutor)}`+
     `${item('Série / turma',`${a.serie||''} / ${a.turma||''}`)}${item('Situação',a.situacao)}`+
     `${item('Período consultado', (ini?fd(ini):'Sem limite inicial')+' a '+(fim?fd(fim):'Sem limite final'))}`;
   corpo+=secao('Contatos',dados.contatos,r=>item('Nome',r.nome)+item('Vínculo',r.parentesco)+item('Telefone',r.telefone));
   corpo+=secao('Atendimentos',dados.atendimentos,r=>item('Data',fd(r.data))+item('Tipo',r.tipo)+item('Descrição',r.descricao)+item('Encaminhamento',r.encaminhamento));
-  corpo+=secao('Ocorrências',dados.ocorrencias,r=>item('Data',fd(r.data))+item('Relato',r.relato)+item('Providências',r.encaminhamento));
+  corpo+=secao('Ocorrências',dados.ocorrencias,r=>item('Data',fd(r.data))+item('Ocorrência',r.ocorrencia)+item('Descrição',r.descricao_ocorrencia)+item('Providências',r.providencias)+item('E-mail',r.email_registro));
   corpo+=secao('Afastamentos — informações administrativas',dados.atestados,r=>item('Período',fd(r.data_inicio)+' a '+fd(r.data_fim))+item('Tipo',r.tipo)+item('Abrangência',r.abrangencia));
   corpo+=secao('Evidências pedagógicas',dados.evidencias,r=>item('Data',fd(r.data))+item('Atividade',r.atividade)+item('Objetivo',r.objetivo)+item('Descrição',r.descricao));
   const doc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório individual V.I.D.E.</title><style>
@@ -818,6 +845,12 @@ document.getElementById('formRelatorio').addEventListener('submit',imprimirRelat
 document.getElementById('formBusca').addEventListener('submit',ev=>{ev.preventDefault();buscar(1);});
 document.getElementById('formBusca').addEventListener('reset',()=>setTimeout(buscar,0));
 Object.entries(FORMULARIOS).forEach(([m,id])=>document.getElementById(id).addEventListener('submit',ev=>salvarModulo(ev,m)));
+document.querySelector('#formOcorrencia button[type="reset"]').addEventListener('click',()=>setTimeout(async()=>{
+  const form=document.getElementById('formOcorrencia');
+  form.elements.namedItem('data').value=hojeLocal();
+  const email=await executar(()=>pedir('obterEmailUsuario'));
+  if(email)document.getElementById('emailRegistroOcorrencia').value=email;
+},0));
 buscar();
 </script>
 

@@ -8,7 +8,7 @@ const VIDE_IMPORT_MAX_BYTES = 1000000;
 const VIDE_IMPORT_MAX_ALUNOS = 2000;
 
 const VIDE_IMPORT_CAMPOS = {
-  nome:'nome', eol:'eol', ra:'ra', ra_prodesp:'ra',
+  nome:'nome', ra:'ra', ra_prodesp:'ra', aluno_tutor:'aluno_tutor',
   serie:'serie', turma:'turma', periodo:'periodo', situacao:'situacao',
   responsavel:'responsavel', telefone:'telefone',
   codigo_inep:'codigo_inep', numero_chamada:'numero_chamada', numero:'numero_chamada', n:'numero_chamada',
@@ -126,9 +126,8 @@ function videPrepararCSV_(conteudo) {
       reconhecidas.push(campo);
     }
   });
-  if (!Object.prototype.hasOwnProperty.call(mapeamento,'nome') ||
-      !Object.prototype.hasOwnProperty.call(mapeamento,'eol'))
-    throw new Error('O CSV precisa conter as colunas Nome e EOL.');
+  if (!Object.prototype.hasOwnProperty.call(mapeamento,'nome'))
+    throw new Error('O CSV precisa conter a coluna Nome.');
   const alunos = [], vistos = new Set();
   linhas.slice(1).forEach((linha, indice) => {
     const numero = indice + 2;
@@ -146,10 +145,11 @@ function videPrepararCSV_(conteudo) {
     } catch (erro) {
       throw new Error('Linha ' + numero + ': ' + erro.message);
     }
-    const eol = String(dados.eol).trim();
-    if (vistos.has(eol))
-      throw new Error('EOL duplicado dentro do arquivo, linha ' + numero + '.');
-    vistos.add(eol);
+    const chaveAluno = String(dados.nome).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim() +
+      '|' + String(dados.ra || '').trim();
+    if (vistos.has(chaveAluno))
+      throw new Error('Aluno duplicado dentro do arquivo, linha ' + numero + '.');
+    vistos.add(chaveAluno);
     alunos.push(dados);
   });
   return { alunos: alunos, reconhecidas: reconhecidas, ignoradas: ignoradas };
@@ -157,8 +157,10 @@ function videPrepararCSV_(conteudo) {
 
 function analisarImportacaoAlunosCSV(conteudo) {
   const dados = videPrepararCSV_(conteudo);
-  const existentes = new Set(todos_('Alunos').map(a => String(a.eol).trim()));
-  const repetidos = dados.alunos.filter(a => existentes.has(a.eol)).length;
+  const chaveAluno_ = a => String(a.nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim() +
+    '|' + String(a.ra || '').trim();
+  const existentes = new Set(todos_('Alunos').map(chaveAluno_));
+  const repetidos = dados.alunos.filter(a => existentes.has(chaveAluno_(a))).length;
   return {
     total: dados.alunos.length,
     novos: dados.alunos.length - repetidos,
@@ -174,8 +176,10 @@ function importarAlunosCSV(conteudo) {
   lock.waitLock(20000);
   try {
     const aba = obterAba_('Alunos');
-    const existentes = new Set(todos_('Alunos').map(a => String(a.eol).trim()));
-    const novos = dados.alunos.filter(a => !existentes.has(a.eol));
+    const chaveAluno_ = a => String(a.nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim() +
+      '|' + String(a.ra || '').trim();
+    const existentes = new Set(todos_('Alunos').map(chaveAluno_));
+    const novos = dados.alunos.filter(a => !existentes.has(chaveAluno_(a)));
     const ignorados = dados.alunos.length - novos.length;
     const schema = VIDE_TABELAS.Alunos;
     const agora = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');

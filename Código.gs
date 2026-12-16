@@ -5,11 +5,11 @@
  * antes de validar autenticação, autorizações, LGPD e requisitos da escola.
  */
 
-// Colunas novas são acrescentadas ao final, sem alterar a ordem nem os dados existentes.
+// As migrações de estrutura mantêm os identificadores e os dados compatíveis.
 const VIDE_TABELAS = {
-  Alunos: ['_id','nome','eol','ra','serie','turma','periodo','situacao','responsavel','telefone','criado_em','atualizado_em',
-    'codigo_inep','numero_chamada','filiacao','data_nascimento','data_matricula','origem','ensino','teg'],
-  Ocorrencias: ['_id','aluno_id','nome_responsavel','telefone','data','responsavel_registro','rf_registro','relato','estrategia','encaminhamento','criado_em','atualizado_em'],
+  Alunos: ['_id','nome','ra','serie','turma','periodo','situacao','responsavel','telefone','criado_em','atualizado_em',
+    'codigo_inep','numero_chamada','filiacao','data_nascimento','data_matricula','origem','ensino','teg','aluno_tutor'],
+  Ocorrencias: ['_id','aluno_id','data','email_registro','ocorrencia','descricao_ocorrencia','providencias','criado_em','atualizado_em'],
   Atestados: ['_id','aluno_id','data_inicio','data_fim','tipo','observacao','registrado_por','criado_em','atualizado_em',
     'cid','numero_dias','conteudo','abrangencia'],
   Atendimentos: ['_id','aluno_id','data','tipo','descricao','responsavel_registro','encaminhamento','criado_em','atualizado_em',
@@ -20,9 +20,9 @@ const VIDE_TABELAS = {
   EducacaoEspecial: ['_id','aluno_id','data','tipo_documento','orientacao','responsavel_registro','observacao','criado_em','atualizado_em']
 };
 const VIDE_EDITAVEIS = {
-  Alunos: ['nome','eol','ra','serie','turma','periodo','situacao','responsavel','telefone',
-    'codigo_inep','numero_chamada','filiacao','data_nascimento','data_matricula','origem','ensino','teg'],
-  Ocorrencias: ['nome_responsavel','telefone','data','responsavel_registro','rf_registro','relato','estrategia','encaminhamento'],
+  Alunos: ['nome','ra','serie','turma','periodo','situacao','responsavel','telefone',
+    'codigo_inep','numero_chamada','filiacao','data_nascimento','data_matricula','origem','ensino','teg','aluno_tutor'],
+  Ocorrencias: ['data','ocorrencia','descricao_ocorrencia','providencias'],
   Atestados: ['data_inicio','data_fim','tipo','observacao','registrado_por','cid','numero_dias','conteudo','abrangencia'],
   Atendimentos: ['data','tipo','descricao','responsavel_registro','encaminhamento','nome_responsavel','acao_realizada','observacao'],
   Contatos: ['nome','parentesco','telefone','whatsapp','email','prioridade','observacao'],
@@ -45,7 +45,7 @@ function AbrirSistema() {
 function BuscaAluno() { AbrirSistema(); }
 function AbrirPortfolio() { AbrirSistema(); }
 
-/** Cria abas novas e acrescenta SOMENTE as colunas faltantes, preservando dados e IDs. */
+/** Cria abas, atualiza esquemas conhecidos e preserva IDs e dados compatíveis. */
 function PrepararAmbienteDeTestes() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error('Abra este projeto a partir da planilha integrada.');
@@ -58,6 +58,83 @@ function PrepararAmbienteDeTestes() {
       aba.getRange(1,1,1,cols.length).setValues([cols]);
       aba.setFrozenRows(1);
       feitas.push(nome + ': aba criada');
+    } else if (nome === 'Alunos') {
+      const existentes = aba.getLastColumn();
+      const cab = existentes ? aba.getRange(1,1,1,existentes).getDisplayValues()[0] : [];
+      const antigos = ['_id','nome','eol','ra','serie','turma','periodo','situacao','responsavel','telefone','criado_em','atualizado_em',
+        'codigo_inep','numero_chamada','filiacao','data_nascimento','data_matricula','origem','ensino','teg'];
+      if (existentes && cab.length === antigos.length && antigos.every((c,i) => c === cab[i])) {
+        const lastRow = aba.getLastRow();
+        const dados = lastRow > 1 ? aba.getRange(2,1,lastRow-1,antigos.length).getDisplayValues() : [];
+        const novosDados = dados.map(row => antigos.map((_,i) => i === 2 ? null : row[i]).filter((_,i) => i !== 2));
+        aba.getRange(1,1,1,cols.length).setValues([cols]);
+        aba.getRange(1,1,1,cols.length).setBackground('#17477d').setFontColor('white').setFontWeight('bold');
+        if (novosDados.length) {
+          aba.getRange(2,1,novosDados.length,cols.length).setNumberFormat('@').clearContent();
+          aba.getRange(2,1,novosDados.length,novosDados[0].length).setValues(novosDados);
+        }
+        feitas.push('Alunos: coluna EOL removida e aluno_tutor adicionada');
+      } else {
+        const cabPermitida = cab.length <= cols.length && cols.slice(0,cab.length).every((c,i) => c === cab[i]);
+        if (!cabPermitida) throw new Error('Cabeçalhos incompatíveis na aba '+nome+'. Não alterei esta aba.');
+        if (cab.length < cols.length) {
+          const extras = cols.slice(cab.length);
+          aba.getRange(1,cab.length+1,1,extras.length).setValues([extras]);
+          feitas.push(nome + ': '+extras.length+' colunas adicionadas');
+        }
+      }
+    } else if (nome === 'Ocorrencias') {
+      const existentes = aba.getLastColumn();
+      const cab = existentes ? aba.getRange(1,1,1,existentes).getDisplayValues()[0] : [];
+      const cabAntiga = ['_id','aluno_id','nome_responsavel','telefone','data','responsavel_registro','rf_registro',
+        'relato','estrategia','encaminhamento','criado_em','atualizado_em'];
+      const cabecalhosAntigos = [
+        cabAntiga,
+        cabAntiga.concat(['email_registro']),
+        cabAntiga.concat(['descricao_ocorrencia']),
+        cabAntiga.concat(['email_registro','descricao_ocorrencia'])
+      ];
+      const esquemaAntigo = cabecalhosAntigos.some(antigo =>
+        antigo.length === cab.length && antigo.every((campo,i) => campo === cab[i]));
+      if (esquemaAntigo) {
+        const lastRow = aba.getLastRow();
+        const linhasAntigas = lastRow > 1
+          ? aba.getRange(2,1,lastRow-1,cab.length).getDisplayValues() : [];
+        const linhasNovas = linhasAntigas.map(linha => {
+          const antigo = Object.fromEntries(cab.map((campo,i) => [campo,linha[i]]));
+          const dadosAntigos = [
+            antigo.nome_responsavel && 'Responsável notificado / ciente: '+antigo.nome_responsavel,
+            antigo.telefone && 'Telefone: '+antigo.telefone,
+            antigo.responsavel_registro && 'Profissional que registrou: '+antigo.responsavel_registro,
+            antigo.rf_registro && 'RF / matrícula: '+antigo.rf_registro,
+            antigo.estrategia && 'Estratégia / mediação: '+antigo.estrategia
+          ].filter(Boolean);
+          const descricao = [antigo.descricao_ocorrencia,
+            dadosAntigos.length ? 'Dados migrados dos campos anteriores:\n'+dadosAntigos.join('\n') : '']
+            .filter(Boolean).join('\n\n');
+          const convertido = {
+            _id:antigo._id, aluno_id:antigo.aluno_id, data:antigo.data,
+            email_registro:antigo.email_registro, ocorrencia:antigo.relato,
+            descricao_ocorrencia:descricao, providencias:antigo.encaminhamento,
+            criado_em:antigo.criado_em, atualizado_em:antigo.atualizado_em
+          };
+          return cols.map(campo => String(convertido[campo] == null ? '' : convertido[campo]));
+        });
+        aba.getRange(1,1,1,cols.length).setValues([cols]);
+        if (linhasNovas.length) {
+          aba.getRange(2,1,linhasNovas.length,cols.length).setNumberFormat('@').setValues(linhasNovas);
+        }
+        if (existentes > cols.length) aba.deleteColumns(cols.length+1,existentes-cols.length);
+        feitas.push('Ocorrencias: novos campos criados; campos antigos removidos e dados migrados');
+      } else {
+        const cabPermitida = cab.length <= cols.length && cols.slice(0,cab.length).every((c,i) => c === cab[i]);
+        if (!cabPermitida) throw new Error('Cabeçalhos incompatíveis na aba '+nome+'. Não alterei esta aba.');
+        if (cab.length < cols.length) {
+          const extras = cols.slice(cab.length);
+          aba.getRange(1,cab.length+1,1,extras.length).setValues([extras]);
+          feitas.push(nome + ': '+extras.length+' colunas adicionadas');
+        }
+      }
     } else {
       const existentes = aba.getLastColumn();
       const cab = existentes ? aba.getRange(1,1,1,existentes).getDisplayValues()[0] : [];
@@ -113,7 +190,7 @@ function pesquisarAlunos(filtros) {
   const serie = normalizar_(filtros.serie);
   const periodo = normalizar_(filtros.periodo);
   const achados = todos_('Alunos').filter(a =>
-    (!termo || [a.nome,a.eol,a.ra].some(v => normalizar_(v).includes(termo))) &&
+    (!termo || [a.nome,a.ra,a.aluno_tutor].some(v => normalizar_(v).includes(termo))) &&
     (!serie || normalizar_(a.serie) === serie) &&
     (!periodo || normalizar_(a.periodo) === periodo));
   const porPagina = 10;
@@ -150,11 +227,16 @@ function textoSeguro_(valor) {
   if (/^[=+\-@]/.test(v)) v = "'" + v;
   return v;
 }
+function obterEmailUsuario() {
+  const email = String(Session.getActiveUser().getEmail() || '').trim();
+  if (!email) throw new Error('Não foi possível identificar o e-mail da conta Google. Verifique as permissões e tente novamente.');
+  return email;
+}
 function validarCampos_(tabela, dados) {
   if (!dados || typeof dados !== 'object' || Array.isArray(dados)) throw new Error('Dados inválidos.');
   const requeridos = {
-    Alunos: ['nome','eol'],
-    Ocorrencias: ['data','responsavel_registro','relato'],
+    Alunos: ['nome'],
+    Ocorrencias: ['data','ocorrencia','providencias'],
     Atestados: ['data_inicio','data_fim','tipo','numero_dias','conteudo'],
     Atendimentos: ['data','tipo','descricao','nome_responsavel','acao_realizada'],
     Contatos: ['nome','parentesco','telefone'],
@@ -186,16 +268,6 @@ function salvarRegistro(tabela, dados) {
     const anteriores = todos_(tabela);
     const existente = id ? anteriores.find(x => x._id === id) : null;
     if (id && !existente) throw new Error('Registro não encontrado para atualização.');
-    // Bloqueia EOL repetido no cadastro e na edição de estudantes.
-    // Usa _id para permitir que o aluno mantenha o próprio EOL ao editar seus dados.
-    if (tabela === 'Alunos') {
-      const eolInformado = String(dados.eol == null ? '' : dados.eol).trim();
-      const duplicado = anteriores.some(aluno =>
-        aluno._id !== (existente ? existente._id : '') &&
-        String(aluno.eol == null ? '' : aluno.eol).trim() === eolInformado
-      );
-      if (duplicado) throw new Error('Este EOL já está cadastrado para outro estudante.');
-    }
     if (tabela !== 'Alunos') {
       if (!dados.aluno_id) throw new Error('Aluno não selecionado.');
       obterAluno(dados.aluno_id);
@@ -206,6 +278,7 @@ function salvarRegistro(tabela, dados) {
     novo._id = id || Utilities.getUuid();
     if (tabela !== 'Alunos') novo.aluno_id = String(dados.aluno_id);
     VIDE_EDITAVEIS[tabela].forEach(c => { novo[c] = textoSeguro_(dados[c]); });
+    if (tabela === 'Ocorrencias') novo.email_registro = obterEmailUsuario();
     novo.criado_em = existente ? existente.criado_em : agora;
     novo.atualizado_em = agora;
     const linha = schema.map(h => String(novo[h] == null ? '' : novo[h]));
@@ -357,13 +430,14 @@ function obterRelatorioIndividual(alunoId, dataInicio, dataFim) {
       .map(r => Object.fromEntries(permitidos.map(k=>[k,r[k]||''])));
   }
   return {
-    aluno: {nome: aluno.nome, eol: aluno.eol, ra: aluno.ra, serie: aluno.serie,
-      turma: aluno.turma, periodo: aluno.periodo, situacao: aluno.situacao},
+    aluno: {nome: aluno.nome, ra: aluno.ra, serie: aluno.serie,
+      turma: aluno.turma, periodo: aluno.periodo, situacao: aluno.situacao,
+      aluno_tutor: aluno.aluno_tutor},
     data_inicio: ini, data_fim: fim,
     contatos: todos_('Contatos').filter(r=>r.aluno_id===String(alunoId))
       .map(r=>({nome:r.nome,parentesco:r.parentesco,telefone:r.telefone,prioridade:r.prioridade})),
     atendimentos: selecionar('Atendimentos','data',['data','tipo','descricao','responsavel_registro','encaminhamento']),
-    ocorrencias: selecionar('Ocorrencias','data',['data','relato','estrategia','encaminhamento','responsavel_registro']),
+    ocorrencias: selecionar('Ocorrencias','data',['data','email_registro','ocorrencia','descricao_ocorrencia','providencias']),
     atestados: selecionar('Atestados','data_inicio',['data_inicio','data_fim','tipo','abrangencia']),
     evidencias: selecionar('Evidencias','data',['data','atividade','objetivo','descricao','responsavel_registro'])
   };
